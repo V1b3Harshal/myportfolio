@@ -120,7 +120,7 @@ const Marquee = ({
   useEffect(() => {
     const tl = horizontalLoop(itemsRef.current, {
       repeat: -1,
-      paddingRight: 30,
+      paddingRight: 64,
       reversed: reverse,
     });
 
@@ -137,7 +137,7 @@ const Marquee = ({
             },
           })
           .to(tl, { timeScale: factor * 2.5, duration: 0.2, overwrite: true })
-          .to(tl, { timeScale: factor / 2.5, duration: 1 }, "+=0.3");
+          .to(tl, { timeScale: factor / 2.5, duration: 1 }, "+=0.1");
       },
     });
     return () => tl.kill();
@@ -152,7 +152,7 @@ const Marquee = ({
           <span
             key={index}
             ref={(el) => (itemsRef.current[index] = el)}
-            className="flex items-center px-16 gap-x-4"
+            className="flex items-center px-16 gap-x-64"
           >
             {text} <Icon icon={icon} className={iconClassName} />
           </span>
