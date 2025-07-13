@@ -21,6 +21,7 @@ const App = () => {
   }, [progress]);
 
   return (
+    <div className="app-wrapper">
     <ReactLenis root className="relative w-screen min-h-screen overflow-x-auto">
       {!isReady && (
         <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black text-white transition-opacity duration-700 font-light">
@@ -50,6 +51,7 @@ const App = () => {
         <Contact />
       </div>
     </ReactLenis>
+    </div>
   );
 };
 

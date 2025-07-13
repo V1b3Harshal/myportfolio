@@ -136,3 +136,15 @@ body {
 @utility contact-text-responsive {
   @apply text-[42px] sm:text-[52px] md:text-[62px] lg:text-[100px];
 }
+/* Wrap your app in a div like <div class="app-wrapper">…</div> */
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Global CSS or in your stylesheet */
+
+.marquee-item {
+  margin-right: 2rem; /* 32px to match paddingRight */
+}
