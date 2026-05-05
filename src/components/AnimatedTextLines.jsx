@@ -12,7 +12,7 @@ export const AnimatedTextLines = ({ text, className }) => {
       gsap.from(lineRefs.current, {
         y: 100,
         opacity: 0,
-        duration: 1,
+        duration: 0.5,
         stagger: 0.3,
         ease: "back.out",
         scrollTrigger: {
