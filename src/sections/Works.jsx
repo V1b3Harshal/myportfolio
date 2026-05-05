@@ -1,196 +1,207 @@
-import { Icon } from "@iconify/react/dist/iconify.js";
-import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { projects } from "../constants";
-import { useRef, useState } from "react";
-import gsap from "gsap";
+import { useState, useRef } from "react";
 import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { Icon } from "@iconify/react/dist/iconify.js";
+import { projects, projectCategories } from "../constants";
+import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+import ProjectPostModal from "../components/ProjectPostModal";
 
 const Works = () => {
-  const overlayRefs = useRef([]);
-  const previewRef = useRef(null);
-  const [currentIndex, setCurrentIndex] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const projectsPerPage = 3;
+
+  const handleCategoryChange = (catId) => {
+    setActiveCategory(catId);
+    setCurrentPage(1); // Reset to first page on category change
+  };
 
   const text = `Featured projects that have been meticulously
     crafted with passion to drive
     results and impact.`;
 
-  const mouse = useRef({ x: 0, y: 0 });
-  const moveX = useRef(null);
-  const moveY = useRef(null);
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  // Pagination logic
+  const indexOfLastProject = currentPage * projectsPerPage;
+  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
+  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject);
+  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+
+  const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   useGSAP(() => {
-    moveX.current = gsap.quickTo(previewRef.current, "x", {
-      duration: 1.5,
-      ease: "power3.out",
-    });
-    moveY.current = gsap.quickTo(previewRef.current, "y", {
-      duration: 2,
-      ease: "power3.out",
-    });
-
-    gsap.from("[data-project]", {
-      y: 100,
-      opacity: 0,
-      delay: 0.5,
-      duration: 1,
-      stagger: 0.3,
-      ease: "back.out",
-      scrollTrigger: {
-        trigger: "[data-project]",
-      },
-    });
-  }, []);
-
-  const handleMouseEnter = (index) => {
-    if (window.innerWidth < 768) return;
-    setCurrentIndex(index);
-    const el = overlayRefs.current[index];
-    if (!el) return;
-    gsap.killTweensOf(el);
-    gsap.fromTo(
-      el,
-      { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
-      {
-        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-        duration: 0.15,
-        ease: "power2.out",
-      }
-    );
-    gsap.to(previewRef.current, {
-      opacity: 1,
-      scale: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  };
-
-  const handleMouseLeave = (index) => {
-    if (window.innerWidth < 768) return;
-    setCurrentIndex(null);
-    const el = overlayRefs.current[index];
-    if (!el) return;
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-      duration: 0.2,
-      ease: "power2.in",
-    });
-    gsap.to(previewRef.current, {
-      opacity: 0,
-      scale: 0.95,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  };
-
-  const handleMouseMove = (e) => {
-    if (window.innerWidth < 768) return;
-    mouse.current.x = e.clientX + 24;
-    mouse.current.y = e.clientY + 24;
-    moveX.current(mouse.current.x);
-    moveY.current(mouse.current.y);
-  };
+    // Animations for project cards removed as per user request for maximum efficiency
+    // and reliability across pagination changes.
+  }, [currentProjects]);
 
   return (
-    <section
-      id="work"
-      className="flex flex-col min-h-screen overflow-x-hidden"
-    >
-      <AnimatedHeaderSection
-        subTitle="Logic meets Aesthetics, Seamlessly"
-        title="Works"
-        text={text}
-        textColor="text-black"
-        withScrollTrigger
-      />
+    <>
+      <section id="work" className="flex flex-col min-h-screen overflow-x-hidden bg-[#e5e5e0]">
+        <AnimatedHeaderSection
+          subTitle="Logic meets Aesthetics, Seamlessly"
+          title="Works"
+          text={text}
+          textColor="text-black"
+          withScrollTrigger
+        />
 
-      <div
-        className="relative flex flex-col font-light"
-        onMouseMove={handleMouseMove}
-      >
-        {projects.map((project, index) => (
-          <div
-            key={project.id}
-            data-project
-            className="relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
-            onMouseEnter={() => handleMouseEnter(index)}
-            onMouseLeave={() => handleMouseLeave(index)}
-          >
+        {/* Category Filter */}
+        <div className="px-5 sm:px-10 mb-10 sm:mb-16 max-w-7xl mx-auto w-full">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            {projectCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => handleCategoryChange(cat.id)}
+                className={`px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer ${
+                  activeCategory === cat.id
+                    ? "bg-black text-white"
+                    : "bg-transparent text-black/50 hover:text-black border border-black/10"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Minimalist Vlog-Post Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 px-5 sm:px-10 pb-16 max-w-7xl mx-auto w-full">
+          {currentProjects.map((project) => (
             <div
-              ref={(el) => (overlayRefs.current[index] = el)}
-              className="absolute inset-0 hidden md:block duration-200 bg-black -z-10 clip-path"
-            />
-
-            <div className="flex items-start px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-white">
-              <div className="flex-1">
-                <h2 className="lg:text-[32px] text-[26px] leading-none">
-                  {project.name}
-                </h2>
-                <p className="mt-2 text-sm text-black transition-all duration-500 md:group-hover:text-white">
-                  {project.description}
-                </p>
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="group flex flex-col gap-5 cursor-pointer project-card"
+            >
+              {/* Shorter Card Image (4:3 aspect ratio) */}
+              <div className="w-full aspect-[4/3] bg-black/5 overflow-hidden rounded-2xl">
+                <img
+                  src={project.heroImage}
+                  alt={project.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <div className="flex items-center ml-4 space-x-4">
-                {project.githubLink && (
-                  <a
-                    href={project.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors duration-500 hover:text-gray-400"
-                  >
-                    <Icon icon="lucide:github" className="md:w-6 md:h-6 w-5 h-5" />
-                  </a>
-                )}
-                {project.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors duration-500 hover:text-gray-400"
-                  >
-                    <Icon icon="lucide:external-link" className="md:w-6 md:h-6 w-5 h-5" />
-                  </a>
-                )}
+
+              {/* Card Meta */}
+              <div className="flex flex-col px-1 flex-1">
+                <div className="flex justify-between items-center mb-3">
+                  <p className="text-black/50 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+                    {project.category} · {project.year}
+                  </p>
+                  
+                  {/* Quick Links on Card */}
+                  <div className="flex items-center gap-3">
+                    {project.githubLink && (
+                      <a 
+                        href={project.githubLink} 
+                        target="_blank" 
+                        rel="noreferrer" 
+                        className="text-black/30 hover:text-black transition-colors"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Icon icon="lucide:github" className="w-[18px] h-[18px]" />
+                      </a>
+                    )}
+                    {project.liveLink && (
+                      <a 
+                        href={project.liveLink} 
+                        target="_blank" 
+                        rel="noreferrer" 
+                        className="text-black/30 hover:text-black transition-colors"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Icon icon="lucide:external-link" className="w-[18px] h-[18px]" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                
+                <h3 className="text-black text-2xl font-bold tracking-tight leading-tight mb-2 group-hover:underline decoration-2 underline-offset-4">
+                  {project.name}
+                </h3>
+                
+                <p className="text-black/60 text-sm leading-relaxed mb-5 line-clamp-2">
+                  {project.tagline}
+                </p>
+
+                {/* Tech Stack Badges on Card */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.frameworks.slice(0, 3).map((fw) => (
+                    <span
+                      key={fw.id}
+                      className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-black/60 bg-black/5 rounded-md"
+                    >
+                      {fw.name}
+                    </span>
+                  ))}
+                  {project.frameworks.length > 3 && (
+                    <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-black/60 bg-black/5 rounded-md">
+                      +{project.frameworks.length - 3}
+                    </span>
+                  )}
+                </div>
+                
+                <div className="mt-auto">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-black/50 group-hover:text-black transition-colors">
+                    View Details <Icon icon="lucide:arrow-right" className="w-4 h-4" />
+                  </span>
+                </div>
               </div>
             </div>
+          ))}
+        </div>
 
-            <div className="w-full h-0.5 bg-black/80 my-4" />
-
-            <div className="flex px-10 text-xs leading-loose uppercase transition-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12 md:group-hover:text-white">
-              {project.frameworks.map((fw) => (
-                <p key={fw.id}>{fw.name}</p>
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-4 pb-20">
+            <button
+              onClick={() => paginate(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="p-2 rounded-full border border-black/10 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black hover:text-white transition-colors"
+            >
+              <Icon icon="lucide:chevron-left" className="w-5 h-5" />
+            </button>
+            
+            <div className="flex gap-2">
+              {Array.from({ length: totalPages }, (_, i) => (
+                <button
+                  key={i + 1}
+                  onClick={() => paginate(i + 1)}
+                  className={`w-8 h-8 rounded-full text-xs font-bold transition-colors ${
+                    currentPage === i + 1
+                      ? "bg-black text-white"
+                      : "bg-black/5 text-black/40 hover:bg-black/10"
+                  }`}
+                >
+                  {i + 1}
+                </button>
               ))}
             </div>
 
-            <div className="relative flex items-center justify-center px-10 md:hidden h-[400px] mt-4">
-              <img
-                src={project.bgImage}
-                alt={`${project.name}-bg-image`}
-                className="object-cover w-full h-full rounded-md brightness-50"
-              />
-              <img
-                src={project.image}
-                alt={`${project.name}-image`}
-                className="absolute bg-center px-14 rounded-xl"
-              />
-            </div>
+            <button
+              onClick={() => paginate(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="p-2 rounded-full border border-black/10 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black hover:text-white transition-colors"
+            >
+              <Icon icon="lucide:chevron-right" className="w-5 h-5" />
+            </button>
           </div>
-        ))}
+        )}
+      </section>
 
-        <div
-          ref={previewRef}
-          className="fixed -top-2/6 left-0 z-50 overflow-hidden pointer-events-none w-[960px] md:block hidden opacity-0"
-        >
-          {currentIndex !== null && (
-            <img
-              src={projects[currentIndex].image}
-              alt="preview"
-              className="object-cover w-full h-full"
-            />
-          )}
-        </div>
-      </div>
-    </section>
+      {/* Detail Post Modal */}
+      {selectedProject && (
+        <ProjectPostModal 
+          project={selectedProject} 
+          onClose={() => setSelectedProject(null)} 
+        />
+      )}
+    </>
   );
 };
 

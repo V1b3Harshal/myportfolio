@@ -2,12 +2,33 @@ import { Canvas } from "@react-three/fiber";
 import { Planet } from "../components/Planet";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
+  const planetWrapperRef = useRef(null);
+  
   const text = `Next.js & React full-stack developer crafting responsive web apps
    and pixel-perfect hero sections
     that captivate and convert.`;
+
+  useGSAP(() => {
+    // Parallax for the planet only on desktop to prevent mobile scroll lag
+    if (window.innerWidth > 768) {
+      gsap.to(".hero-planet", {
+        y: 150,
+        rotationX: 0.5,
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
+    }
+  }, []);
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
       <AnimatedHeaderSection
@@ -22,12 +43,16 @@ const Hero = () => {
       >
         <Canvas
           shadows
+          dpr={[1, 1.5]}
+          performance={{ min: 0.5 }}
           camera={{ position: [0, 0, -10], fov: 17.5, near: 1, far: 20 }}
         >
           <ambientLight intensity={0.5} />
-          <Float speed={0.5}>
-            <Planet scale={isMobile ? 0.7 : 1} />
-          </Float>
+          <group className="hero-planet">
+            <Float speed={0.5}>
+              <Planet scale={isMobile ? 0.7 : 1} />
+            </Float>
+          </group>
           <Environment resolution={256}>
             <group rotation={[-Math.PI / 3, 4, 1]}>
               <Lightformer

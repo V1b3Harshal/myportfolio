@@ -18,33 +18,50 @@ const About = () => {
   const imgRef = useRef(null);
 
   useGSAP(() => {
-    // Section scale on scroll
-    gsap.to("#about", {
-      scale: 0.95,
-      scrollTrigger: {
-        trigger: "#about",
-        start: "bottom 80%",
-        end: "bottom 20%",
-        scrub: true,
-        markers: false,
-      },
-      ease: "power1.inOut",
-    });
+    // Only scale the section on Desktop to avoid mobile GPU stutter
+    if (window.innerWidth > 768) {
+      gsap.to("#about", {
+        scale: 0.95,
+        scrollTrigger: {
+          trigger: "#about",
+          start: "bottom 80%",
+          end: "bottom 20%",
+          scrub: true,
+        },
+        ease: "power1.inOut",
+      });
+    }
 
-    // Clip-path reveal for image
-    gsap.set(imgRef.current, {
-      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-    });
-    gsap.to(imgRef.current, {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0 100%)",
-      duration: 2,
-      ease: "power4.out",
-      scrollTrigger: { trigger: imgRef.current },
+    // Smooth clip-path reveal for image on scroll
+    gsap.fromTo(imgRef.current, 
+      { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
+      {
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0 100%)",
+        scrollTrigger: {
+          trigger: imgRef.current,
+          start: "top 95%",
+          end: "top 40%",
+          scrub: 1,
+        },
+        ease: "none",
+      }
+    );
+
+    // Smooth reveal for about text
+    gsap.from(".about-content", {
+      opacity: 0,
+      y: 30,
+      scrollTrigger: {
+        trigger: ".about-content",
+        start: "top 95%",
+        end: "top 70%",
+        scrub: 1.5,
+      },
     });
   });
 
   return (
-    <section id="about" className="min-h-screen bg-black rounded-b-4xl">
+    <section id="about" className="min-h-screen bg-black rounded-b-4xl will-change-transform">
       <AnimatedHeaderSection
         subTitle="Cod with purpose, Built to scale"
         title="About"
@@ -65,7 +82,7 @@ const About = () => {
         </div>
 
         {/* Text container: uses remaining space, with padding for breathing room */}
-        <div className="flex-1 lg:pl-12">
+        <div className="flex-1 lg:pl-12 about-content">
           <AnimatedTextLines
             text={aboutText}
             className="w-full text-left leading-relaxed whitespace-pre-wrap"

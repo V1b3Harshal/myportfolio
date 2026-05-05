@@ -1,6 +1,7 @@
 import React from "react";
 import { useRef } from "react";
 import { AnimatedTextLines } from "../components/AnimatedTextLines";
+import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 const AnimatedHeaderSection = ({
@@ -10,6 +11,7 @@ const AnimatedHeaderSection = ({
   textColor,
   withScrollTrigger = false,
 }) => {
+  const isDesktop = useMediaQuery({ minWidth: "48rem" });
   const contextRef = useRef(null);
   const headerRef = useRef(null);
   const shouldSplitTitle = title.includes(" ");
@@ -19,23 +21,25 @@ const AnimatedHeaderSection = ({
       scrollTrigger: withScrollTrigger
         ? {
             trigger: contextRef.current,
+            start: isDesktop ? "top 90%" : "top 95%",
+            end: isDesktop ? "top 40%" : undefined,
+            scrub: isDesktop ? 1 : false, // Only scrub on desktop
           }
         : undefined,
     });
     tl.from(contextRef.current, {
-      y: "50vh",
-      duration: 1,
-      ease: "circ.out",
+      y: isDesktop ? "20vh" : "10vh",
+      opacity: 0,
+      ease: "power2.out",
     });
     tl.from(
       headerRef.current,
       {
         opacity: 0,
-        y: "200",
-        duration: 1,
-        ease: "circ.out",
+        y: isDesktop ? "60" : "30",
+        ease: "power2.out",
       },
-      "<+0.2"
+      "<+0.1"
     );
   }, []);
   return (
