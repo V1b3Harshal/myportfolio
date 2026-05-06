@@ -78,12 +78,21 @@ const Works = () => {
               className="group flex flex-col gap-5 cursor-pointer project-card"
             >
               {/* Shorter Card Image (4:3 aspect ratio) */}
-              <div className="w-full aspect-[4/3] bg-black/5 overflow-hidden rounded-2xl">
+              <div className="w-full aspect-[4/3] bg-black/5 overflow-hidden rounded-2xl relative">
+                {/* Status Badge */}
+                <div className={`absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-tighter shadow-xl backdrop-blur-md border ${
+                  project.status === "Deployed" 
+                  ? "bg-gold/90 text-black border-white/20" 
+                  : "bg-black/60 text-white/70 border-white/10"
+                }`}>
+                  {project.status}
+                </div>
+
                 <img
                   src={project.heroImage}
                   alt={project.name}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
 

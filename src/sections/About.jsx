@@ -10,10 +10,13 @@ const About = () => {
   
   const aboutText = `I’m obsessed with crafting fast, intuitive apps from pixel-perfect React front‑ends to rock‑solid serverless backends.  
   Every line of code carries a promise: quality users feel.
+  
+  Graduated in 2024 with a B.Tech in Computer Science, I've spent my time mastering the modern web stack and building projects that push the boundaries of UI/UX.
 
   Outside of coding, I recharge with:  
   ♟️ Chess — refining strategic thinking & mental endurance  
-  🎮 CoDMobile — honing quick decision-making, teamwork & leadership`;
+  🎮 CoDMobile — honing quick decision-making & teamwork
+  ⚽ Football — staying active and appreciating team dynamics`;
 
   const imgRef = useRef(null);
 

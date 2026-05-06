@@ -2,10 +2,11 @@ import { Canvas } from "@react-three/fiber";
 import { Planet } from "../components/Planet";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
-import { useRef } from "react";
+import { useRef, Suspense } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
   const planetWrapperRef = useRef(null);
@@ -29,6 +30,7 @@ const Hero = () => {
       });
     }
   }, []);
+
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
       <AnimatedHeaderSection
@@ -42,18 +44,26 @@ const Hero = () => {
         style={{ width: "100vw", height: "100vh" }}
       >
         <Canvas
-          shadows
-          dpr={[1, 1.5]}
+          shadows={!isMobile} // Disable shadows on mobile for stability
+          dpr={isMobile ? [1, 1] : [1, 1.5]} // Lower DPR on mobile to prevent crashes
           performance={{ min: 0.5 }}
+          gl={{ 
+            antialias: !isMobile, 
+            powerPreference: 'high-performance',
+            alpha: true,
+            preserveDrawingBuffer: true // Helps with some mobile browser rendering issues
+          }}
           camera={{ position: [0, 0, -10], fov: 17.5, near: 1, far: 20 }}
         >
           <ambientLight intensity={0.5} />
           <group className="hero-planet">
-            <Float speed={0.5}>
-              <Planet scale={isMobile ? 0.7 : 1} />
-            </Float>
+            <Suspense fallback={null}>
+              <Float speed={0.5}>
+                <Planet scale={isMobile ? 0.7 : 1} />
+              </Float>
+            </Suspense>
           </group>
-          <Environment resolution={256}>
+          <Environment resolution={isMobile ? 64 : 256}>
             <group rotation={[-Math.PI / 3, 4, 1]}>
               <Lightformer
                 form={"circle"}
