@@ -349,11 +349,7 @@ export default function CinematicFooter() {
             <div ref={linksRef} className="flex flex-col items-center gap-6 w-full">
               {/* Primary Contact Links */}
               <div className="flex flex-wrap justify-center gap-4 w-full">
-<<<<<<< HEAD
-                <MagneticButton as="a" href="mailto:hraj1137@gmail.com" className="footer-glass-pill px-6 sm:px-10 py-4 sm:py-5 rounded-full font-bold text-xs sm:text-sm md:text-base flex items-center gap-2 sm:gap-3 group" style={{ color: "#e5e5e0" }}>
-=======
                 <MagneticButton as="a" href="mailto:hraj1137@gmail.com" target="_blank" rel="noreferrer" className="footer-glass-pill px-6 sm:px-10 py-4 sm:py-5 rounded-full font-bold text-xs sm:text-sm md:text-base flex items-center gap-2 sm:gap-3 group" style={{ color: "#e5e5e0" }}>
->>>>>>> 89abe10 (feat: comprehensive portfolio overhaul - integrated HPRIME flagship, updated EMS with real tech specs, optimized 3D globe for mobile, and enhanced SEO)
                   <svg className="w-6 h-6 transition-colors" style={{ color: "rgba(255,255,255,0.6)" }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
@@ -369,21 +365,8 @@ export default function CinematicFooter() {
                 </MagneticButton>
               </div>
 
-              {/* Secondary Text Links */}
+              {/* Secondary Links removed as per user request */}
               <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-6 w-full mt-2 sm:mt-4">
-<<<<<<< HEAD
-                <MagneticButton as="a" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" className="footer-glass-pill px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium text-[10px] sm:text-xs md:text-sm hover:text-white" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  LinkedIn
-                </MagneticButton>
-                <MagneticButton as="a" href="https://twitter.com/" target="_blank" rel="noreferrer" className="footer-glass-pill px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium text-[10px] sm:text-xs md:text-sm hover:text-white" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  Twitter
-                </MagneticButton>
-                <MagneticButton as="a" href="#" className="footer-glass-pill px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium text-[10px] sm:text-xs md:text-sm hover:text-white" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  Resume
-                </MagneticButton>
-=======
-                {/* Links removed as per user request */}
->>>>>>> 89abe10 (feat: comprehensive portfolio overhaul - integrated HPRIME flagship, updated EMS with real tech specs, optimized 3D globe for mobile, and enhanced SEO)
               </div>
             </div>
           </div>
@@ -421,8 +404,4 @@ export default function CinematicFooter() {
       </div>
     </>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 89abe10 (feat: comprehensive portfolio overhaul - integrated HPRIME flagship, updated EMS with real tech specs, optimized 3D globe for mobile, and enhanced SEO)
