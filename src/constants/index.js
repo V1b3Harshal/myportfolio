@@ -128,6 +128,7 @@ export const projects = [
     ],
     githubLink: "https://github.com/V1b3Harshal",
     liveLink: "https://hprime.xyz",
+    iframeBlocked: true,
     frameworks: [
       { id: 1, name: "Next.js 16" },
       { id: 2, name: "React 19" },
@@ -549,7 +550,7 @@ export const projects = [
     heroImage: "/assets/projects/eb.png",
     gallery: [],
     githubLink: "https://github.com/V1b3Harshal",
-    liveLink: "https://eb-olive.vercel.app/",
+    liveLink: "https://eularian-bots.vercel.app",
     frameworks: [
       { id: 1, name: "Next.js" },
       { id: 2, name: "Spline 3D" },

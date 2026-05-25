@@ -51,25 +51,28 @@ const Works = () => {
         />
 
         {/* Category Filter */}
-        <div className="px-5 sm:px-10 mb-10 sm:mb-16 max-w-7xl mx-auto w-full">
-          <div className="flex flex-wrap gap-2 sm:gap-3 p-1.5 bg-black/[0.04] border border-black/[0.05] rounded-3xl backdrop-blur-md w-fit">
+        <div className="px-5 sm:px-10 mb-12 sm:mb-20 max-w-7xl mx-auto w-full">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-black/10 pb-4">
             {projectCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`px-5 py-2 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all duration-300 cursor-pointer ${
+                className={`relative pb-4 text-xs font-black uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer select-none ${
                   activeCategory === cat.id
-                    ? "bg-black text-white shadow-md shadow-black/10 scale-[1.02]"
-                    : "bg-transparent text-black/50 hover:text-black hover:bg-black/5"
+                    ? "text-black font-black"
+                    : "text-black/40 hover:text-black"
                 }`}
               >
                 {cat.label}
+                {activeCategory === cat.id && (
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-black rounded-full" />
+                )}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Minimalist Vlog-Post Grid */}
+        {/* Minimalist Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 px-5 sm:px-10 pb-16 max-w-7xl mx-auto w-full">
           {currentProjects.map((project) => (
             <div
@@ -77,28 +80,28 @@ const Works = () => {
               onClick={() => setSelectedProject(project)}
               className="group flex flex-col gap-5 cursor-pointer project-card"
             >
-              {/* Desktop Window Frame for Card */}
-              <div className="w-full aspect-[4/3] bg-[#0c0c0c] overflow-hidden rounded-2xl relative border border-white/10 shadow-lg flex flex-col group-hover:shadow-2xl transition-all duration-500 group-hover:border-gold/30">
-                {/* Window header */}
-                <div className="h-8 bg-[#181818] border-b border-white/5 flex items-center justify-between px-4 select-none shrink-0">
+              {/* Premium Simulated Web Preview Window */}
+              <div className="w-full aspect-[4/3] bg-white overflow-hidden rounded-2xl relative border border-black/[0.06] shadow-sm flex flex-col group-hover:shadow-xl transition-all duration-500 group-hover:border-black/20">
+                {/* Clean Flat Browser Header */}
+                <div className="h-8 bg-[#f4f4f3] border-b border-black/[0.06] flex items-center justify-between px-4 select-none shrink-0">
                   <div className="flex gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] opacity-90" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] opacity-90" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] opacity-90" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-black/10" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-black/10" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-black/10" />
                   </div>
-                  <div className="text-[9px] font-bold text-white/40 tracking-wider truncate px-2 max-w-[150px] sm:max-w-[200px]">
+                  <div className="text-[10px] font-bold text-black/40 tracking-wider truncate px-2 max-w-[150px] sm:max-w-[200px]">
                     {project.liveLink ? project.liveLink.replace(/^https?:\/\//, "") : `${project.slug}.app`}
                   </div>
                   <div className="w-9" />
                 </div>
                 
-                {/* Image panel */}
-                <div className="flex-1 w-full overflow-hidden relative bg-[#0d0d0d]">
+                {/* Image Panel */}
+                <div className="flex-1 w-full overflow-hidden relative bg-[#f4f4f3]">
                   {/* Status Badge */}
-                  <div className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[7px] font-black uppercase tracking-tighter shadow-md backdrop-blur-md border ${
+                  <div className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest shadow-sm backdrop-blur-md border ${
                     project.status === "Deployed" 
-                    ? "bg-gold text-black border-white/10" 
-                    : "bg-black/60 text-white/70 border-white/10"
+                    ? "bg-gold text-black border-gold/10" 
+                    : "bg-black text-white border-black/10"
                   }`}>
                     {project.status}
                   </div>
@@ -115,7 +118,7 @@ const Works = () => {
               {/* Card Meta */}
               <div className="flex flex-col px-1 flex-1">
                 <div className="flex justify-between items-center mb-3">
-                  <p className="text-black/50 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+                  <p className="text-black/40 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em]">
                     {project.category} · {project.year}
                   </p>
                   
@@ -146,7 +149,7 @@ const Works = () => {
                   </div>
                 </div>
                 
-                <h3 className="text-black text-2xl font-bold tracking-tight leading-tight mb-2 group-hover:underline decoration-2 underline-offset-4">
+                <h3 className="text-black text-2xl font-bold tracking-tight leading-tight mb-2 group-hover:text-black/70 transition-colors">
                   {project.name}
                 </h3>
                 
@@ -159,13 +162,13 @@ const Works = () => {
                   {project.frameworks.slice(0, 3).map((fw) => (
                     <span
                       key={fw.id}
-                      className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-black/60 bg-black/5 rounded-md"
+                      className="px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-black/50 bg-black/[0.03] rounded-md"
                     >
                       {fw.name}
                     </span>
                   ))}
                   {project.frameworks.length > 3 && (
-                    <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-black/60 bg-black/5 rounded-md">
+                    <span className="px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-black/50 bg-black/[0.03] rounded-md">
                       +{project.frameworks.length - 3}
                     </span>
                   )}
@@ -173,7 +176,7 @@ const Works = () => {
                 
                 <div className="mt-auto">
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-black/50 group-hover:text-black transition-colors">
-                    View Details <Icon icon="lucide:arrow-right" className="w-4 h-4" />
+                    View Project <Icon icon="lucide:arrow-right" className="w-4 h-4" />
                   </span>
                 </div>
               </div>

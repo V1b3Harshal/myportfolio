@@ -4,7 +4,9 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 import { ReactLenis } from "lenis/react";
 
 const ProjectPostModal = ({ project, onClose }) => {
-  const [viewMode, setViewMode] = useState(project.liveLink ? "live" : "static");
+  const [viewMode, setViewMode] = useState(
+    project.liveLink && !project.iframeBlocked ? "live" : "static"
+  );
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -90,7 +92,7 @@ const ProjectPostModal = ({ project, onClose }) => {
             )}
 
             {/* View Mode Toggle Controls */}
-            {project.liveLink ? (
+            {project.liveLink && !project.iframeBlocked ? (
               <div className="flex items-center gap-1 p-0.5 bg-white/5 rounded-lg border border-white/10">
                 <button
                   onClick={() => setViewMode("static")}
@@ -115,6 +117,16 @@ const ProjectPostModal = ({ project, onClose }) => {
                   <span className="hidden sm:inline">Live</span>
                 </button>
               </div>
+            ) : project.liveLink && project.iframeBlocked ? (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/10 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-gold flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <Icon icon="lucide:external-link" className="w-3 h-3 text-gold" />
+                <span>Open Site ↗</span>
+              </a>
             ) : (
               <div className="w-[60px] sm:w-[90px]" /> // Spacer to balance
             )}
