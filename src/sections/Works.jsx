@@ -52,15 +52,15 @@ const Works = () => {
 
         {/* Category Filter */}
         <div className="px-5 sm:px-10 mb-10 sm:mb-16 max-w-7xl mx-auto w-full">
-          <div className="flex flex-wrap gap-2 sm:gap-3">
+          <div className="flex flex-wrap gap-2 sm:gap-3 p-1.5 bg-black/[0.04] border border-black/[0.05] rounded-3xl backdrop-blur-md w-fit">
             {projectCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer ${
+                className={`px-5 py-2 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all duration-300 cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-black text-white"
-                    : "bg-transparent text-black/50 hover:text-black border border-black/10"
+                    ? "bg-black text-white shadow-md shadow-black/10 scale-[1.02]"
+                    : "bg-transparent text-black/50 hover:text-black hover:bg-black/5"
                 }`}
               >
                 {cat.label}
@@ -77,23 +77,39 @@ const Works = () => {
               onClick={() => setSelectedProject(project)}
               className="group flex flex-col gap-5 cursor-pointer project-card"
             >
-              {/* Shorter Card Image (4:3 aspect ratio) */}
-              <div className="w-full aspect-[4/3] bg-black/5 overflow-hidden rounded-2xl relative">
-                {/* Status Badge */}
-                <div className={`absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-tighter shadow-xl backdrop-blur-md border ${
-                  project.status === "Deployed" 
-                  ? "bg-gold/90 text-black border-white/20" 
-                  : "bg-black/60 text-white/70 border-white/10"
-                }`}>
-                  {project.status}
+              {/* Desktop Window Frame for Card */}
+              <div className="w-full aspect-[4/3] bg-[#0c0c0c] overflow-hidden rounded-2xl relative border border-white/10 shadow-lg flex flex-col group-hover:shadow-2xl transition-all duration-500 group-hover:border-gold/30">
+                {/* Window header */}
+                <div className="h-8 bg-[#181818] border-b border-white/5 flex items-center justify-between px-4 select-none shrink-0">
+                  <div className="flex gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] opacity-90" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] opacity-90" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] opacity-90" />
+                  </div>
+                  <div className="text-[9px] font-bold text-white/40 tracking-wider truncate px-2 max-w-[150px] sm:max-w-[200px]">
+                    {project.liveLink ? project.liveLink.replace(/^https?:\/\//, "") : `${project.slug}.app`}
+                  </div>
+                  <div className="w-9" />
                 </div>
+                
+                {/* Image panel */}
+                <div className="flex-1 w-full overflow-hidden relative bg-[#0d0d0d]">
+                  {/* Status Badge */}
+                  <div className={`absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[7px] font-black uppercase tracking-tighter shadow-md backdrop-blur-md border ${
+                    project.status === "Deployed" 
+                    ? "bg-gold text-black border-white/10" 
+                    : "bg-black/60 text-white/70 border-white/10"
+                  }`}>
+                    {project.status}
+                  </div>
 
-                <img
-                  src={project.heroImage}
-                  alt={project.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                />
+                  <img
+                    src={project.heroImage}
+                    alt={project.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                  />
+                </div>
               </div>
 
               {/* Card Meta */}
