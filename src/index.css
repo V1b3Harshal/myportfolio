@@ -185,3 +185,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .will-change-transform {
   will-change: transform;
 }
+
+@utility scroll-on-hover {
+  transition: transform 6s ease-in-out !important;
+  transform: translateY(0);
+}
+
+.group:hover .scroll-on-hover {
+  transform: translateY(calc(-100% + 100%));
+}
