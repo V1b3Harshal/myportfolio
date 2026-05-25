@@ -15,6 +15,7 @@ import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
  */
 const GlobeCanvas = ({ isMobile }) => {
   const canvasRef = useRef(null);
+  const planetGroupRef = useRef(null);
 
   // Listen for WebGL context loss and attempt restore as a safety net
   const handleCreated = useCallback(({ gl }) => {
@@ -41,6 +42,29 @@ const GlobeCanvas = ({ isMobile }) => {
     return () => canvas.removeEventListener("webglcontextlost", onContextLost);
   }, []);
 
+  useGSAP(() => {
+    if (planetGroupRef.current && !isMobile) {
+      gsap.to(planetGroupRef.current.position, {
+        y: -1.8,
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
+      gsap.to(planetGroupRef.current.rotation, {
+        y: Math.PI * 0.5,
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
+    }
+  }, [isMobile]);
+
   return (
     <Canvas
       ref={canvasRef}
@@ -59,7 +83,7 @@ const GlobeCanvas = ({ isMobile }) => {
       onCreated={handleCreated}
     >
       <ambientLight intensity={0.5} />
-      <group className="hero-planet">
+      <group ref={planetGroupRef}>
         <Suspense fallback={null}>
           <Float speed={0.5}>
             <Planet scale={isMobile ? 0.7 : 1} />
@@ -123,21 +147,7 @@ const Hero = () => {
     return () => observer.disconnect();
   }, []);
 
-  useGSAP(() => {
-    // Parallax for the planet only on desktop to prevent mobile scroll lag
-    if (window.innerWidth > 768) {
-      gsap.to(".hero-planet", {
-        y: 150,
-        rotationX: 0.5,
-        scrollTrigger: {
-          trigger: "#home",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.5,
-        },
-      });
-    }
-  }, []);
+
 
   const text = `Next.js & React full-stack developer crafting responsive web apps
    and pixel-perfect hero sections

@@ -134,7 +134,7 @@ const ProjectPostModal = ({ project, onClose }) => {
 
           {/* Browser Content Frame */}
           <div className="w-full aspect-video sm:aspect-[16/9] relative bg-[#090909]">
-            {viewMode === "live" && project.liveLink ? (
+            {viewMode === "live" && project.liveLink && !project.iframeBlocked ? (
               <iframe
                 src={project.liveLink}
                 title={`${project.name} Live View`}
