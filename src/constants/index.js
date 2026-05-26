@@ -630,8 +630,8 @@ export const projects = [
     ],
     heroImage: "/assets/projects/nuvetica.png",
     gallery: [],
-    githubLink: "https://github.com/V1b3Harshal",
-    liveLink: "",
+    githubLink: "https://github.com/V1b3Harshal/nuvetica",
+    liveLink: "https://nuvetica-7wj.pages.dev",
     frameworks: [
       { id: 1, name: "Vite" },
       { id: 2, name: "React" },
