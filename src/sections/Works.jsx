@@ -164,7 +164,8 @@ const Works = () => {
                         <img
                           src={project.heroImage}
                           alt={project.name}
-                          loading="lazy"
+                          loading={index < 5 ? "eager" : "lazy"}
+                          {...(index < 5 ? { fetchPriority: "high" } : {})}
                           className="absolute top-0 left-0 w-full h-auto min-h-full object-cover object-top scroll-on-hover"
                         />
                       </div>
