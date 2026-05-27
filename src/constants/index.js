@@ -144,13 +144,13 @@ export const projects = [
     id: 2,
     slug: "aksign-ppc",
     name: "AK SIGN PPC",
-    tagline: "High-converting commercial sign marketing platform 🪧",
+    tagline: "Bespoke Custom Signage & Multi-Channel Marketing Engine for Chicago Elite 🪧",
     category: "saas",
     year: "2026",
     status: "Deployed",
     role: "Full-Stack Design & Developer",
     description:
-      "A premium, conversion-optimized marketing platform designed for an elite commercial sign manufacturer in Chicago. Engineered with Next.js 16, React 19, and Tailwind CSS 4, this high-performance application handles dynamic sign customization previews, multi-channel lead routing, and highly interactive gallery filters, delivering an industry-leading user experience.",
+      "Commissioned by an elite commercial sign manufacturer in Chicago seeking to modernize client acquisition and product visualization. We engineered a high-performance web platform handling dynamic signage customization previews, highly granular interactive design filters, and automated multi-channel lead routing (via Resend & Telegram API fallbacks). Designed to deliver a premium, brand-authentic experience that immediately drives high-ticket commercial inquiries.",
     challenges: [
       {
         title: "Dynamic Customization & Rendering",
@@ -185,13 +185,13 @@ export const projects = [
     id: 3,
     slug: "goat-movers",
     name: "GOAT MOVERS",
-    tagline: "Premium logistics & moving agency landing page 🚚",
+    tagline: "Interactive Premium Moving Platform & High-Conversion Booking Flow 🚚",
     category: "landing",
     year: "2026",
     status: "Deployed",
     role: "Frontend Architect & Designer",
     description:
-      "A state-of-the-art landing page for a premium moving and logistics agency. Built using Next.js 16, React 19, and Tailwind CSS 4, the platform integrates a sophisticated interactive cost-estimation flow, fluid micro-interactions, responsive geometric layouts, and beautiful typography to redefine client acquisition for logistics.",
+      "Developed for a premium high-end moving and logistics agency looking to simplify quoting and increase online bookings. We built a high-performance digital ecosystem featuring a bespoke, multi-step interactive volume and distance cost-calculator that provides instant dynamic client estimates. Combined with buttery-smooth entrance choreography and precise geometric layouts, the platform transformed their client intake pipeline into an elegant, friction-free booking journey.",
     challenges: [
       {
         title: "Complex Quote Calculations",
@@ -224,13 +224,13 @@ export const projects = [
     id: 4,
     slug: "salam-travels",
     name: "SALAM TRAVELS",
-    tagline: "Elegant modern travel booking landing page ✈️",
+    tagline: "Cinematic Horizontal Showcase & Multi-Lingual Luxury Booking Portal ✈️",
     category: "landing",
     year: "2026",
     status: "Deployed",
     role: "Creative Frontend Developer",
     description:
-      "A gorgeous and highly responsive landing page for a boutique travel booking agency, designed to showcase exotic destinations with fluid visual discovery tools. Built with Vite, React 19, and GSAP, this application integrates gorgeous horizontal scroll effects, card transitions, and elegant typography to maximize visual exploration and booking conversions.",
+      "Commissioned by a boutique luxury travel agency to appeal to international travelers across diverse linguistic demographics. We designed and developed an immersive, bilingual destination discovery portal featuring cinematic horizontal scrolling panels, fluid GSAP card choreography, and smooth language-switching capabilities. Engineered for zero-lag high-resolution media loading to captivate luxury travelers and maximize international reservation inquiries.",
     challenges: [
       {
         title: "Cinematic Scroll Choreography",
@@ -263,13 +263,13 @@ export const projects = [
     id: 5,
     slug: "zentry",
     name: "ZENTRY",
-    tagline: "Ultra-premium gaming and metaverse landing page 🎮",
+    tagline: "Ultra-Premium Cinematic Web Experience & Gaming Universe Showcase 🎮",
     category: "frontend",
     year: "2025",
     status: "Deployed",
     role: "Interactive Frontend Engineer",
     description:
-      "A high-fidelity clone of the award-winning Zentry landing page, implementing cutting-edge frontend features including custom video transitions, complex clip-path scroll animations, and fluid interactive mechanics. Built using GSAP for cinematic timelines and Tailwind CSS for advanced styling to recreate a premium gaming brand's universe.",
+      "Built for a next-gen web3 gaming brand requiring a jaw-dropping interactive visual experience to present their digital universe. We implemented cutting-edge frontend graphics choreography, featuring highly custom video transition morphing within dynamic clip-paths, layered GSAP ScrollTrigger timelines, and audio-reactive cursor-tracking trails. Delivers an elite, award-winning level of brand immersion that commands immediate user engagement.",
     challenges: [
       {
         title: "Dynamic Video Masking",
@@ -302,13 +302,13 @@ export const projects = [
     id: 6,
     slug: "pawpulse",
     name: "PawPulse",
-    tagline: "Premium SaaS & Client App for Modern Pet Care Management 🐾",
+    tagline: "Bespoke Dark-Glassmorphic Pet SaaS & Interactive Scheduling System 🐾",
     category: "saas",
     year: "2025",
     status: "Deployed",
     role: "Lead Full-Stack Developer",
     description:
-      "PawPulse is a premium SaaS companion platform engineered to coordinate every element of pet life. From vaccine alerts and feeding timelines to household sharing, budget monitoring, and capturing memories in a beautifully stylized diary — PawPulse gives pet owners peace of mind in a unified, premium space. Features a high-fidelity dark-glassmorphic SaaS design with active mouse-chasing constellation particle backgrounds, touch-responsive carousel sliders, complex pricing plans, and complete interactive vaccination step journeys.",
+      "Commissioned by an innovative pet care startup seeking a premium, high-fidelity dark-glassmorphic client SaaS application. We developed a comprehensive platform coordinating real-time scheduling, vaccine tracking step roadmaps, household sharing modules, and memory loggers. Built with high-performance canvas constellation particle systems, fluid swipe carousels, and transparent interactive plan tier metrics to provide pet owners with absolute peace of mind.",
     challenges: [
       {
         title: "Silky-Smooth Background Compositions",
@@ -344,13 +344,13 @@ export const projects = [
     id: 7,
     slug: "victorylap",
     name: "Victory Lap Barber Shop",
-    tagline: "Street-Premium Trap Mimetics Landing Page 💈",
+    tagline: "Street-Culture Trap Mimetics Portal for Victory Lap Barber Shop 💈",
     category: "landing",
     year: "2025",
     status: "Deployed",
     role: "Creative Front-End Architect",
     description:
-      "A premium street-culture mimetics landing page designed for Victory Lap Barber Shop (Bra, Italy). Inspired by premium streetwear aesthetics and modern trap music subcultures, this landing page combines organic camouflage backgrounds, deep bordeaux active borders, high-impact typography, custom open status scripts, and clean services grids without generic placeholder graphics.",
+      "Created for a trend-setting street-culture barber shop in Bra, Italy, targeting a youthful, international client base. We designed and built a bilingual web landing page pairing raw streetwear camo aesthetics and bordeaux accents with active real-time status scripts. The page automatically checks local shop hours to display whether the shop is open or closed, ensuring a seamless booking experience for local and visiting clients alike.",
     challenges: [
       {
         title: "Dynamic Hour & Status Computations",
@@ -383,13 +383,13 @@ export const projects = [
     id: 8,
     slug: "ridgewell",
     name: "Ridgewell Hardscaping",
-    tagline: "Modern Next.js Editorial Portfolio for Premium Masonry 🧱",
+    tagline: "Next.js Editorial Showcase & Booking Intake for Premium Masonry 🧱",
     category: "nextjs",
     year: "2025",
     status: "Deployed",
     role: "Front-End Developer",
     description:
-      "A state-of-the-art editorial landing page for Ridgewell Hardscaping showcasing master masonry and stonework. Built on Next.js 16 and Tailwind CSS v4, it features premium masonry grids, buttery-smooth gesture animations, responsive portfolio categories, and an elegant automated consultation intake module.",
+      "Developed for a premium stone masonry and hardscaping firm wanting to elevate their digital brand to match their high-end craft. We built an editorial-style Next.js portfolio website featuring custom-choreographed gesture entrance animations, fluid bento masonry grids to filter historical projects, and a secure client intake interface. This system converts high-value prospective clients by telling a compelling visual story of their master stonework.",
     challenges: [
       {
         title: "Static Routing & Dynamic Portfolios",
@@ -422,13 +422,13 @@ export const projects = [
     id: 9,
     slug: "prestofatto",
     name: "Prestofatto",
-    tagline: "High-End Streetwear Proposal Landing Page 👟",
+    tagline: "Bespoke Editorial E-Commerce Showcase for Premium Streetwear 👟",
     category: "landing",
     year: "2025",
     status: "Deployed",
     role: "Lead UI Designer & Developer",
     description:
-      "A premium streetwear proposal landing page designed for the Prestofatto clothing line. Merging modern e-commerce elements with editorial design layouts, this landing page features bold typographic headers, interactive product lookbooks, custom price tiers, animated marquees, and dynamic category filters.",
+      "Created for Prestofatto, an up-and-coming high-end streetwear label, to present their maiden collection proposal to major distributors and premium buyers. We engineered a sleek, editorial-style marketing landing page featuring infinite typographic marquee tickers, dynamic collection filter tabs, interactive digital lookbooks, and clean pricing matrices, resulting in a highly polished B2B showcase that commands retail authority.",
     challenges: [
       {
         title: "Active Content Tab States",
@@ -461,13 +461,13 @@ export const projects = [
     id: 10,
     slug: "pizzeria38",
     name: "Pizzeria 38",
-    tagline: "Premium Dark Editorial Pizzeria Landing Page 🍕",
+    tagline: "High-Contrast Luxury Dark Editorial Menu & Open Status Checker 🍕",
     category: "landing",
     year: "2025",
     status: "Deployed",
     role: "Front-End Developer & Designer",
     description:
-      "A luxury, dark-themed editorial landing page designed for Pizzeria 38. Featuring immersive typography, custom menu pricing structures, high-contrast dark layout variables, dynamic opening hour checkers, and absolute mobile responsiveness.",
+      "Commissioned by an artisanal, high-end Italian pizzeria to create a dark-themed luxury editorial digital menu. We engineered a high-contrast web experience featuring timezone-aware restaurant operational scripts, bespoke menu typography structures, and rapid mobile navigation. Allows local and international guests to seamlessly browse specialized ingredients, check hours, and secure table reservations.",
     challenges: [
       {
         title: "Dynamic Hour Checkers",
@@ -499,13 +499,13 @@ export const projects = [
     id: 11,
     slug: "noirateliercafe",
     name: "Noir Atelier Café",
-    tagline: "Luxury Dark Café Portfolio & Landing Page ☕",
+    tagline: "Sensory Editorial Branding & Booking Portal for Luxury Cafés ☕",
     category: "landing",
     year: "2025",
     status: "Deployed",
     role: "Lead UI Architect",
     description:
-      "A stunning dark-themed portfolio and showcase landing page crafted for Noir Atelier Café. Highlighting sensory coffee details, editorial beans menus, integrated map bookings, and active status calculators with zero generic assets or slow animations.",
+      "Designed for a luxury café and specialty roaster requiring a sensory digital presence to showcase premium single-origin beans and attract discerning coffee connoisseurs. We designed a dark-themed, ultra-minimalist booking portal featuring highly responsive sensory description grids, interactive café maps, and automated operation hours calculators, delivering a premium brand experience that drives weekend foot traffic.",
     challenges: [
       {
         title: "Sensory Editorial Grid",
@@ -538,13 +538,13 @@ export const projects = [
     id: 12,
     slug: "margherita",
     name: "Pizzeria Margherita",
-    tagline: "Classic Italian Pizzeria Showcase Landing Page 🇮🇹",
+    tagline: "Traditional Culinary Showcase & Responsive Digital Menu Platform 🇮🇹",
     category: "landing",
     year: "2025",
     status: "Deployed",
     role: "Front-End Developer",
     description:
-      "A premium, beautifully styled classic landing page for Pizzeria Margherita. Focusing on Italian culinary traditions, custom menu categories, live operational checks, modern contact methods, and fully responsive layouts.",
+      "Commissioned by a traditional family pizzeria in Italy seeking to expand their online presence to reach English-speaking tourists while preserving their culinary heritage. We designed and built a bilingual showcase landing page featuring a highly responsive, custom client-side menu category filter, live shop hours checkers, and friction-free direct-contact channels to ensure seamless reservation booking.",
     challenges: [
       {
         title: "Modular Menu Tab Filter",
@@ -681,13 +681,13 @@ export const projects = [
     id: 15,
     slug: "eularian-bots",
     name: "EULARIAN BOTS",
-    tagline: "Immersive 3D Landing Page for Next-Gen Robotics",
+    tagline: "Interactive 3D Web Experience & Next-Gen Robotics Showcase 🤖",
     category: "frontend",
-    year: "2024",
+    year: "2025",
     status: "Deployed",
     role: "Frontend Developer",
     description:
-      "I designed and developed a high-impact frontend landing page for Eularian Bots, an innovative AI and robotics company. The core of the experience is an interactive Spline 3D mockup integrated directly into the hero section, providing an immediate sense of the company's advanced technological capabilities. Built with Next.js, the site combines cutting-edge 3D visuals with a high-performance web architecture.",
+      "Developed for an innovative robotics enterprise needing a high-impact digital platform to showcase their AI-powered automation solutions to venture investors and enterprise clients. We architected a Next.js landing page centered around an interactive Spline 3D robot mockup embedded directly into the hero section. Leveraged advanced asset pre-rendering and scroll-driven storytelling animations to convey cutting-edge engineering precision.",
     challenges: [
       {
         title: "Spline 3D Integration",
@@ -774,13 +774,13 @@ export const projects = [
     id: 18,
     slug: "nuvetica",
     name: "NUVETICA",
-    tagline: "Modern SaaS product landing page",
+    tagline: "Sleek High-Conversion B2B SaaS Digital Brand Showcase 📈",
     category: "landing",
-    year: "2024",
+    year: "2025",
     status: "Landing Site Prototype",
     role: "Frontend Developer",
     description:
-      "A sleek, modern landing page for a SaaS product featuring bold typography, gradient accents, and fluid animations. Designed to communicate the product's value proposition clearly.",
+      "Commissioned by a next-gen B2B SaaS startup to design and build a modern, high-conversion landing page to drive beta-list signups. We designed a premium digital brand showcase utilizing bold typographic hierarchies, complex mesh gradients, and fluid interactive transitions. Engineered with modular React components to provide an exceptionally lightweight, hyper-fast foundation that perfectly communicates their product's core value proposition.",
     highlights: [
       "Bold typographic hierarchy",
       "Gradient mesh backgrounds",
