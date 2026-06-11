@@ -1,181 +1,212 @@
-import { Canvas } from "@react-three/fiber";
-import { Planet } from "../components/Planet";
-import { Environment, Float, Lightformer } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import { useRef, Suspense, useState, useEffect, useCallback } from "react";
-import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 import gsap from "gsap";
-import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-
-/**
- * GlobeCanvas is split into its own component so it can be fully
- * unmounted/remounted when scrolling back into view on mobile.
- * This guarantees a fresh WebGL context and avoids the "blank canvas"
- * bug caused by the browser suspending the context off-screen.
- */
-const GlobeCanvas = ({ isMobile }) => {
-  const canvasRef = useRef(null);
-  const planetGroupRef = useRef(null);
-
-  // Listen for WebGL context loss and attempt restore as a safety net
-  const handleCreated = useCallback(({ gl }) => {
-    const canvas = gl.domElement;
-
-    const onContextLost = (e) => {
-      e.preventDefault(); // Required to allow restore
-      // Force restore after a short delay
-      setTimeout(() => {
-        try {
-          const ext = gl.getContext
-            ? null
-            : canvas
-                .getContext("webgl2")
-                ?.getExtension("WEBGL_lose_context");
-          if (ext) ext.restoreContext();
-        } catch (_) {
-          // silently fail — the remount strategy is the primary fix
-        }
-      }, 500);
-    };
-
-    canvas.addEventListener("webglcontextlost", onContextLost);
-    return () => canvas.removeEventListener("webglcontextlost", onContextLost);
-  }, []);
-
-  useGSAP(() => {
-    if (planetGroupRef.current && !isMobile) {
-      gsap.to(planetGroupRef.current.position, {
-        y: -1.8,
-        scrollTrigger: {
-          trigger: "#home",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.5,
-        },
-      });
-      gsap.to(planetGroupRef.current.rotation, {
-        y: Math.PI * 0.5,
-        scrollTrigger: {
-          trigger: "#home",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.5,
-        },
-      });
-    }
-  }, [isMobile]);
-
-  return (
-    <Canvas
-      ref={canvasRef}
-      shadows={!isMobile}
-      dpr={isMobile ? [1, 1] : [1, 1.5]}
-      performance={{ min: 0.5 }}
-      gl={{
-        antialias: !isMobile,
-        powerPreference: "high-performance",
-        alpha: true,
-        preserveDrawingBuffer: true,
-        // Instruct the browser NOT to discard context on visibility change
-        failIfMajorPerformanceCaveat: false,
-      }}
-      camera={{ position: [0, 0, -10], fov: 17.5, near: 1, far: 20 }}
-      onCreated={handleCreated}
-    >
-      <ambientLight intensity={0.5} />
-      <group ref={planetGroupRef}>
-        <Suspense fallback={null}>
-          <Float speed={0.5}>
-            <Planet scale={isMobile ? 0.7 : 1} />
-          </Float>
-        </Suspense>
-      </group>
-      <Environment resolution={isMobile ? 64 : 256}>
-        <group rotation={[-Math.PI / 3, 4, 1]}>
-          <Lightformer form="circle" intensity={2} position={[0, 5, -9]} scale={10} />
-          <Lightformer form="circle" intensity={2} position={[0, 3, 1]} scale={10} />
-          <Lightformer form="circle" intensity={2} position={[-5, -1, -1]} scale={10} />
-          <Lightformer form="circle" intensity={2} position={[10, 1, 0]} scale={16} />
-        </group>
-      </Environment>
-    </Canvas>
-  );
-};
+import { useGSAP } from "@gsap/react";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 853 });
-  const figureRef = useRef(null);
-  
-  /**
-   * `mountKey` is incremented each time we scroll BACK into the hero.
-   * Changing the key forces React to fully unmount → remount GlobeCanvas,
-   * creating a brand-new WebGL context — the most reliable fix for the
-   * "blank canvas after scrolling away on mobile" bug.
-   */
-  const [mountKey, setMountKey] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
-  const hasBeenHidden = useRef(false);
+  const containerRef = useRef(null);
+  const titleRef = useRef(null);
+  const titleWrapperRef = useRef(null);
+  const fadeGroupRef = useRef(null);
+  const fadeGroupWrapperRef = useRef(null);
+  const quoteRef = useRef(null);
 
-  useEffect(() => {
-    const el = figureRef.current;
-    if (!el) return;
+  useGSAP(() => {
+    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          // Coming back into view — if we were hidden, remount to get a fresh context
-          if (hasBeenHidden.current) {
-            setMountKey((k) => k + 1);
-            hasBeenHidden.current = false;
-          }
-          setIsVisible(true);
-        } else {
-          // Left the viewport
-          hasBeenHidden.current = true;
-          setIsVisible(false);
-        }
-      },
+    // Initial state setup (Entrance animation elements only)
+    gsap.set(titleRef.current, { y: 100, opacity: 0 });
+    gsap.set(fadeGroupRef.current.children, { y: 30, opacity: 0 });
+    gsap.set(quoteRef.current, { x: -20, opacity: 0 });
+
+    // Entrance animation sequence
+    tl.to(titleRef.current, {
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      delay: 0.2,
+    }).to(
+      quoteRef.current,
       {
-        // Use a generous threshold so we remount slightly before the user
-        // can see the canvas, preventing any visible flash
-        rootMargin: "200px 0px 200px 0px",
-        threshold: 0,
-      }
+        x: 0,
+        opacity: 1,
+        duration: 1.2,
+      },
+      "-=1.0"
+    ).to(
+      fadeGroupRef.current.children,
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.2,
+        stagger: 0.1,
+      },
+      "-=0.8"
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    // Scroll trigger: Subtle parallax movement on the bottom elements, no fade out
+    gsap.to(fadeGroupWrapperRef.current, {
+      y: -80,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top", 
+        end: "bottom top",  
+        scrub: true,       
+      }
+    });
 
-
-
-  const text = `Next.js & React full-stack developer crafting responsive web apps
-   and pixel-perfect hero sections
-    that captivate and convert.`;
+    // Subtle parallax on the main name WRAPPER
+    gsap.to(titleWrapperRef.current, {
+      y: -50,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      }
+    });
+  }, { scope: containerRef });
 
   return (
-    <section id="home" className="flex flex-col justify-end min-h-screen">
-      <AnimatedHeaderSection
-        subTitle={"404 No Bugs Found"}
-        title={"Harshal Raj"}
-        text={text}
-        textColor={"text-black"}
+    <section 
+      ref={containerRef}
+      id="home" 
+      className="relative flex flex-col justify-between w-full min-h-[100svh] overflow-hidden px-6 py-6 md:px-12 md:py-8"
+    >
+      {/* Background Video with subtle cinematic color filters restored to visible levels */}
+      <video
+        className="absolute inset-0 w-full h-full object-cover -z-50 brightness-[0.85] contrast-[1.1] saturate-[0.7]"
+        src="/assets/hero-loop.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
       />
-      <figure
-        ref={figureRef}
-        className="absolute inset-0 -z-50"
-        style={{ width: "100vw", height: "100vh" }}
-      >
-        {/*
-          On mobile: only render the canvas when visible (or about to become
-          visible via rootMargin). The key prop forces a full remount on
-          returning, eliminating the stale/lost WebGL context.
-          On desktop: always render (no context loss issues there).
-        */}
-        {(!isMobile || isVisible) && (
-          <GlobeCanvas key={mountKey} isMobile={isMobile} />
-        )}
-      </figure>
+      
+      {/* Full-screen subtle dark tint for contrast */}
+      <div className="absolute inset-0 bg-black/20 -z-40 pointer-events-none" />
+      
+      {/* Vignette Blur Effect: Center is clear, edges are blurred */}
+      <div 
+        className="absolute inset-0 backdrop-blur-[6px] -z-40 pointer-events-none"
+        style={{
+          maskImage: 'radial-gradient(circle at center, transparent 20%, black 80%)',
+          WebkitMaskImage: 'radial-gradient(circle at center, transparent 20%, black 80%)'
+        }}
+      />
+
+      {/* Smooth fade into the next section */}
+      <div className="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-black to-transparent -z-40 pointer-events-none" />
+
+      {/* Header spacing */}
+      <div className="w-full h-12"></div>
+
+      {/* Top Left Quote */}
+      <div ref={quoteRef} className="absolute top-24 left-6 md:top-32 md:left-12 z-20 max-w-[200px] md:max-w-[280px]">
+        <p className="font-sans-wide text-white/50 text-[9px] md:text-[11px] leading-relaxed italic border-l-[1.5px] border-gold/50 pl-3 md:pl-4">
+          "Building the future of the web isn't just my profession—it's my obsession. I engineer digital experiences that leave a legacy."
+        </p>
+      </div>
+
+      {/* Main Content Area - Bottom aligned layout restored */}
+      <div className="relative z-10 w-full flex flex-col justify-end flex-grow pt-16 md:pt-24 pb-4 md:pb-8">
+        
+        {/* Massive Typography Name with absolute R circle */}
+        <div ref={titleWrapperRef} className="w-full flex justify-center items-center overflow-visible mb-4 md:mb-10">
+          <h1 
+            ref={titleRef} 
+            className="relative inline-block font-title font-medium text-white text-center select-none leading-none tracking-tight pr-8 md:pr-24 overflow-visible whitespace-nowrap"
+            style={{ fontSize: "clamp(3.3rem, 16vw, 11rem)" }}
+          >
+            Harshal Raj
+            <span className="absolute top-0 right-0 flex items-center justify-center border-[2px] md:border-[5px] border-white rounded-full w-6 h-6 sm:w-10 sm:h-10 md:w-16 md:h-16 text-[10px] sm:text-sm md:text-3xl font-extrabold select-none transform translate-y-0.5 md:translate-y-2 leading-none">
+              <span>R</span>
+            </span>
+          </h1>
+        </div>
+
+        {/* Grouping of all auxiliary elements that fade out on scroll */}
+        <div ref={fadeGroupWrapperRef}>
+          <div ref={fadeGroupRef} className="w-full flex flex-col gap-4 md:gap-8 max-w-7xl mx-auto">
+          
+          {/* Three columns matching the design specs, now perfectly horizontal on mobile too */}
+          <div className="grid grid-cols-3 gap-3 md:gap-12 w-full px-2 md:px-0">
+            
+            {/* Column 1 */}
+            <div className="relative flex flex-col items-start text-left pt-1 md:pt-1.5 pl-1.5 md:pl-2 w-full">
+              <div className="absolute top-0 left-0 w-2 h-2 md:w-3 md:h-3 border-t-[1.5px] md:border-t-[2px] border-l-[1.5px] md:border-l-[2px] border-gold" />
+              <h3 className="font-title text-white font-medium text-[10px] sm:text-xs md:text-lg tracking-wider uppercase mb-1.5 md:mb-2 line-clamp-1">
+                &copy;2026
+              </h3>
+              <p className="font-sans-wide text-white/50 text-[8px] sm:text-[10px] md:text-[13px] leading-snug md:leading-relaxed">
+                I engineer high-performance, SEO-optimized web applications and scalable platforms that convert traffic into revenue.
+              </p>
+            </div>
+
+            {/* Column 2 */}
+            <div className="relative flex flex-col items-start text-left pt-1 md:pt-1.5 pl-1.5 md:pl-2 w-full">
+              <div className="absolute top-0 left-0 w-2 h-2 md:w-3 md:h-3 border-t-[1.5px] md:border-t-[2px] border-l-[1.5px] md:border-l-[2px] border-gold" />
+              <h3 className="font-title text-white font-medium text-[10px] sm:text-xs md:text-lg tracking-wider uppercase mb-1.5 md:mb-2 line-clamp-1">
+                Expertise
+              </h3>
+              <p className="font-sans-wide text-white/50 text-[8px] sm:text-[10px] md:text-[13px] leading-snug md:leading-relaxed">
+                I specialize in modern JavaScript, AI-driven logic, and bleeding-edge frontend architectures to build lightning-fast systems.
+              </p>
+            </div>
+
+            {/* Column 3 */}
+            <div className="relative flex flex-col items-start text-left pt-1 md:pt-1.5 pl-1.5 md:pl-2 w-full">
+              <div className="absolute top-0 left-0 w-2 h-2 md:w-3 md:h-3 border-t-[1.5px] md:border-t-[2px] border-l-[1.5px] md:border-l-[2px] border-gold" />
+              <h3 className="font-title text-white font-medium text-[10px] sm:text-xs md:text-lg tracking-wider uppercase mb-1.5 md:mb-2 line-clamp-1">
+                Creative Dev
+              </h3>
+              <p className="font-sans-wide text-white/50 text-[8px] sm:text-[10px] md:text-[13px] leading-snug md:leading-relaxed">
+                Fusing technical precision with brutalist aesthetics. I craft accessible, interactive UI/UX experiences that truly stand out.
+              </p>
+            </div>
+
+          </div>
+
+          {/* Tech Stack Badge List - Centered */}
+          <div className="flex flex-wrap justify-center gap-1.5 md:gap-3 w-full border-t border-white/10 pt-4 md:pt-8 pb-2 md:pb-4 px-2">
+            
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:layers" className="w-2.5 h-2.5 md:w-4 md:h-4 text-blue-400" />
+              Full-Stack
+            </div>
+            
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:bot" className="w-2.5 h-2.5 md:w-4 md:h-4 text-emerald-400" />
+              AI Agents
+            </div>
+
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:zap" className="w-2.5 h-2.5 md:w-4 md:h-4 text-amber-400" />
+              Edge
+            </div>
+
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:cloud" className="w-2.5 h-2.5 md:w-4 md:h-4 text-purple-400" />
+              Cloud
+            </div>
+
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:hexagon" className="w-2.5 h-2.5 md:w-4 md:h-4 text-rose-400" />
+              WebGL
+            </div>
+
+            <div className="flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-5 md:py-3 bg-[#111] border border-white/10 rounded-none text-white/80 font-sans-wide text-[8px] sm:text-[10px] md:text-xs tracking-wider uppercase hover:bg-white/10 transition-colors cursor-pointer select-none">
+              <Icon icon="lucide:layout-template" className="w-2.5 h-2.5 md:w-4 md:h-4 text-cyan-400" />
+              UI/UX
+            </div>
+
+          </div>
+
+        </div>
+
+        </div>
+
+      </div>
     </section>
   );
 };

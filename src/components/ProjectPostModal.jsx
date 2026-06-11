@@ -25,7 +25,7 @@ const ProjectPostModal = ({ project, onClose }) => {
   return createPortal(
     <ReactLenis 
       className="fixed inset-0 z-[9999] isolate bg-[#0a0a0a] flex justify-center overflow-y-auto modal-scroll"
-      options={{ lerp: 0.1, duration: 1.5 }}
+      options={{ lerp: 0.15, wheelMultiplier: 1.2 }}
     >
       <div className="w-full max-w-5xl min-h-screen bg-[#0a0a0a] flex flex-col relative px-5 sm:px-10 py-12 sm:py-20">
         

@@ -11,7 +11,7 @@ const About = () => {
   const aboutText = `I’m obsessed with crafting fast, intuitive apps from pixel-perfect React front‑ends to rock‑solid serverless backends.  
   Every line of code carries a promise: quality users feel.
   
-  Graduated in 2024 with a B.Tech in Computer Science, I've spent my time mastering the modern web stack and building projects that push the boundaries of UI/UX.
+  I am a proud self-taught developer. While I graduated with a B.Tech in Computer Science in 2024, I quickly realized that traditional college is mostly a waste of time for real-world engineering. My true education came from relentlessly building projects, breaking things, and mastering the modern web stack on my own terms.
 
   Outside of coding, I recharge with:  
   ♟️ Chess — refining strategic thinking & mental endurance  
@@ -78,8 +78,8 @@ const About = () => {
         <div className="w-full max-w-xs lg:max-w-sm overflow-hidden rounded-3xl flex-shrink-0">
           <img
             ref={imgRef}
-            src="images/man.png"
-            alt="man"
+            src="/assets/profile-new.jpg"
+            alt="Harshal Raj Profile"
             className="w-full aspect-square object-cover object-top"
           />
         </div>

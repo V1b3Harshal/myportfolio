@@ -30,9 +30,92 @@
 
     <!-- Theme Color for Mobile Browsers -->
     <meta name="theme-color" content="#000000" />
+
+    <!-- AI & Search Engine Entity Graph (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Harshal Raj",
+      "alternateName": "HPRIME",
+      "url": "https://myportfolio-f5h.pages.dev/",
+      "jobTitle": "Full-Stack Developer",
+      "knowsAbout": ["React", "Next.js", "AI Integration", "Edge Computing", "WebGL", "GSAP Animation", "Node.js", "Serverless Architecture"],
+      "sameAs": [
+        "https://github.com/V1b3Harshal",
+        "https://linkedin.com/in/harshal-raj-4b13a9254",
+        "https://instagram.com",
+        "https://x.com",
+        "https://reddit.com"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://myportfolio-f5h.pages.dev/",
+      "name": "Harshal Raj Portfolio",
+      "description": "Portfolio of Harshal Raj, an expert Full-Stack Developer specializing in modern web technologies, AI integration, and premium UI/UX.",
+      "author": {
+        "@type": "Person",
+        "name": "Harshal Raj"
+      }
+    }
+    </script>
   </head>
-  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Anti-Theft / DevTools Deterrent
+      document.addEventListener('contextmenu', event => event.preventDefault()); // Disable right-click
+      
+      document.addEventListener('keydown', function(e) {
+        // Disable F12
+        if(e.key === 'F12' || e.keyCode === 123) {
+          e.preventDefault();
+        }
+        // Disable Ctrl+Shift+I (Windows/Linux) or Cmd+Opt+I (Mac) - Inspector
+        if((e.ctrlKey && e.shiftKey && e.key === 'I') || (e.metaKey && e.altKey && e.key === 'I')) {
+          e.preventDefault();
+        }
+        // Disable Ctrl+Shift+J (Windows/Linux) or Cmd+Opt+J (Mac) - Console
+        if((e.ctrlKey && e.shiftKey && e.key === 'J') || (e.metaKey && e.altKey && e.key === 'J')) {
+          e.preventDefault();
+        }
+        // Disable Ctrl+Shift+C (Windows/Linux) or Cmd+Opt+C (Mac) - Element Selector
+        if((e.ctrlKey && e.shiftKey && e.key === 'C') || (e.metaKey && e.altKey && e.key === 'C')) {
+          e.preventDefault();
+        }
+        // Disable Ctrl+U (Windows/Linux) or Cmd+U (Mac) - View Source
+        if((e.ctrlKey && e.key === 'u') || (e.metaKey && e.key === 'u') || (e.ctrlKey && e.key === 'U') || (e.metaKey && e.key === 'U')) {
+          e.preventDefault();
+        }
+      });
+      
+      const rickroll = () => { window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; };
+
+      // 1. Basic Dimensions Check (Catches Docked DevTools & Back Button Bypasses)
+      const detectDevTools = function() {
+        const threshold = 160;
+        const widthDiff = window.outerWidth - window.innerWidth > threshold;
+        const heightDiff = window.outerHeight - window.innerHeight > threshold;
+        if (widthDiff || heightDiff) rickroll();
+      };
+      window.addEventListener('resize', detectDevTools);
+      window.addEventListener('pageshow', detectDevTools); // Catches when hitting back button
+      setInterval(detectDevTools, 500); // Continuous check
+      
+      // 2. Advanced Console Detection (Catches Undocked DevTools & Extractor Extensions)
+      // When the console opens, it automatically evaluates object getters to display them.
+      const devtoolsCheck = new Image();
+      Object.defineProperty(devtoolsCheck, 'id', {
+        get: function () { rickroll(); }
+      });
+      setInterval(() => {
+        console.log('%c', devtoolsCheck);
+        console.clear();
+      }, 500);
+    </script>
   </body>
 </html>
