@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myportfolio-f5h.pages.dev/sitemap.xml
+Sitemap: https://hprime.online/sitemap.xml

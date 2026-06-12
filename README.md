@@ -28,7 +28,7 @@ A high-performance personal portfolio showcasing premium web applications, next-
 Focused on "Premium Precision" — combining high-integrity code with sleek, interactive interfaces like Glassmorphism and Neumorphism.
 
 ## 🌐 Live Presence
-- **Portfolio**: [https://myportfolio-f5h.pages.dev/](https://myportfolio-f5h.pages.dev/)
+- **Portfolio**: [https://hprime.online/](https://hprime.online/)
 - **GitHub**: [V1b3Harshal](https://github.com/V1b3Harshal)
 
 ---
