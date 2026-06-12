@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -11,6 +11,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Works = () => {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const text = `A curated showcase of high-fidelity platforms and custom web applications, 
     designed to demonstrate clean architecture, beautiful micro-interactions, and visual excellence.`;
@@ -132,7 +139,7 @@ const Works = () => {
         {/* Cinematic Pinned Stacking Track */}
         <div 
           className="works-sticky-track relative w-full"
-          style={{ height: `${projects.length * 130}vh` }}
+          style={{ height: isMobile ? `${projects.length * 130}vh` : `${projects.length * 90}vh` }}
         >
           {/* CSS Pinned Sticky Cards Wrapper (pins right below the sticky header) */}
           <div className="sticky top-[180px] sm:top-[220px] w-full h-[calc(100vh-180px)] sm:h-[calc(100vh-220px)] overflow-hidden flex items-center justify-center">
