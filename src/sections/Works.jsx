@@ -62,10 +62,10 @@ const Works = () => {
         // Use true instead of 1 so it perfectly syncs with the user's finger on mobile (Lenis handles the smoothing)
         scrub: true, 
         snap: {
-          snapTo: 1 / (cards.length - 1), // Forces scroll to snap to the exact card positions
-          duration: { min: 0.2, max: 0.6 }, // Dynamic snap duration based on distance
-          delay: 0.1, // Wait slightly after user stops scrolling before snapping
-          ease: "power1.inOut"
+          snapTo: 1 / (cards.length - 1), 
+          duration: 0.3, // Fast, crisp snap
+          delay: 0, // Zero delay so it doesn't stutter or pause before snapping
+          ease: "power2.out"
         },
         invalidateOnRefresh: true,
       }
