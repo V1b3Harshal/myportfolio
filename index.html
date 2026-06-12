@@ -100,8 +100,9 @@
 
       // 1. Basic Dimensions Check (Catches Docked DevTools & Back Button Bypasses)
       const detectDevTools = function() {
-        // Prevent false positives on mobile devices (toolbars collapsing, keyboards, etc.)
-        if (window.innerWidth < 1024) return; 
+        // Prevent false positives on actual mobile devices, but prevent desktop users from bypassing via window resizing
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 2);
+        if (isMobile) return; 
         
         const threshold = 160;
         const widthDiff = window.outerWidth - window.innerWidth > threshold;
