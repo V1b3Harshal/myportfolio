@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Icon } from "@iconify/react/dist/iconify.js";
@@ -11,38 +11,42 @@ const Hero = () => {
   const fadeGroupWrapperRef = useRef(null);
   const quoteRef = useRef(null);
 
-  useGSAP(() => {
-    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
-    // Initial state setup (Entrance animation elements only)
+  useGSAP(() => {
+    // ALWAYS set initial state immediately so nothing flashes
     gsap.set(titleRef.current, { y: 100, opacity: 0 });
     gsap.set(fadeGroupRef.current.children, { y: 30, opacity: 0 });
     gsap.set(quoteRef.current, { x: -20, opacity: 0 });
 
-    // Entrance animation sequence
-    tl.to(titleRef.current, {
-      y: 0,
-      opacity: 1,
-      duration: 1.5,
-      delay: 0.2,
-    }).to(
-      quoteRef.current,
-      {
-        x: 0,
-        opacity: 1,
-        duration: 1.2,
-      },
-      "-=1.0"
-    ).to(
-      fadeGroupRef.current.children,
-      {
+    // ONLY play the entrance animation sequence when the video is fully loaded
+    if (isVideoLoaded) {
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+      tl.to(titleRef.current, {
         y: 0,
         opacity: 1,
-        duration: 1.2,
-        stagger: 0.1,
-      },
-      "-=0.8"
-    );
+        duration: 1.5,
+        delay: 0.2,
+      }).to(
+        quoteRef.current,
+        {
+          x: 0,
+          opacity: 1,
+          duration: 1.2,
+        },
+        "-=1.0"
+      ).to(
+        fadeGroupRef.current.children,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          stagger: 0.1,
+        },
+        "-=0.8"
+      );
+    }
 
     // Scroll trigger: Subtle parallax movement on the bottom elements, no fade out
     gsap.to(fadeGroupWrapperRef.current, {
@@ -65,7 +69,7 @@ const Hero = () => {
         scrub: true,
       }
     });
-  }, { scope: containerRef });
+  }, { dependencies: [isVideoLoaded], scope: containerRef });
 
   return (
     <section 
@@ -73,6 +77,13 @@ const Hero = () => {
       id="home" 
       className="relative flex flex-col justify-between w-full min-h-[100svh] overflow-hidden px-6 py-6 md:px-12 md:py-8"
     >
+      {/* Preloader Overlay: hides the empty background until video is ready */}
+      <div 
+        className={`absolute inset-0 z-50 bg-[#050505] transition-opacity duration-1000 pointer-events-none flex items-center justify-center ${isVideoLoaded ? 'opacity-0' : 'opacity-100'}`}
+      >
+        <div className="w-5 h-5 border-[1.5px] border-white/10 border-t-white/80 rounded-full animate-spin"></div>
+      </div>
+
       {/* Background Video with subtle cinematic color filters restored to visible levels */}
       <video
         className="absolute inset-0 w-full h-full object-cover -z-50 brightness-[0.85] contrast-[1.1] saturate-[0.7]"
@@ -81,6 +92,7 @@ const Hero = () => {
         loop
         muted
         playsInline
+        onCanPlayThrough={() => setIsVideoLoaded(true)}
       />
       
       {/* Full-screen subtle dark tint for contrast */}
