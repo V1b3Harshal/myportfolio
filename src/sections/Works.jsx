@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -11,13 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Works = () => {
   const containerRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const text = `A curated showcase of high-fidelity platforms and custom web applications, 
     designed to demonstrate clean architecture, beautiful micro-interactions, and visual excellence.`;
@@ -63,11 +56,9 @@ const Works = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".works-sticky-track",
-        // Match CSS sticky top values: top-[220px] on desktop, top-[180px] on mobile
-        start: isDesktop ? "top 220px" : "top 180px", 
+        start: "top 220px", // Match sticky top-[220px] on desktop
         end: "bottom bottom",
-        // Use true instead of 1 so it perfectly syncs with the user's finger on mobile (Lenis handles the smoothing)
-        scrub: true, 
+        scrub: 1, // Smooth scrubbing to eliminate stutters
         invalidateOnRefresh: true,
       }
     });
@@ -137,10 +128,7 @@ const Works = () => {
         </div>
 
         {/* Cinematic Pinned Stacking Track */}
-        <div 
-          className="works-sticky-track relative w-full"
-          style={{ height: isMobile ? `${projects.length * 85}vh` : `${projects.length * 55}vh` }}
-        >
+        <div className="works-sticky-track relative w-full h-[550vh]">
           {/* CSS Pinned Sticky Cards Wrapper (pins right below the sticky header) */}
           <div className="sticky top-[180px] sm:top-[220px] w-full h-[calc(100vh-180px)] sm:h-[calc(100vh-220px)] overflow-hidden flex items-center justify-center">
             {/* Cards Center Stage */}
