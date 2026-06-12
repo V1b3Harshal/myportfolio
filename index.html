@@ -13,6 +13,9 @@
     <meta name="author" content="Harshal Raj" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://myportfolio-f5h.pages.dev/" />
+    
+    <!-- Preload Hero Video for instant playback -->
+    <link rel="preload" href="/assets/hero-loop.mp4" as="video" type="video/mp4" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -97,6 +100,9 @@
 
       // 1. Basic Dimensions Check (Catches Docked DevTools & Back Button Bypasses)
       const detectDevTools = function() {
+        // Prevent false positives on mobile devices (toolbars collapsing, keyboards, etc.)
+        if (window.innerWidth < 1024) return; 
+        
         const threshold = 160;
         const widthDiff = window.outerWidth - window.innerWidth > threshold;
         const heightDiff = window.outerHeight - window.innerHeight > threshold;
