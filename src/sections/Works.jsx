@@ -56,9 +56,11 @@ const Works = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".works-sticky-track",
-        start: "top 220px", // Match sticky top-[220px] on desktop
+        // Match CSS sticky top values: top-[220px] on desktop, top-[180px] on mobile
+        start: isDesktop ? "top 220px" : "top 180px", 
         end: "bottom bottom",
-        scrub: 1, // Smooth scrubbing to eliminate stutters
+        // Use true instead of 1 so it perfectly syncs with the user's finger on mobile (Lenis handles the smoothing)
+        scrub: true, 
         invalidateOnRefresh: true,
       }
     });
