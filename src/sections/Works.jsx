@@ -136,7 +136,10 @@ const Works = () => {
         </div>
 
         {/* Cinematic Pinned Stacking Track */}
-        <div className="works-sticky-track relative w-full h-[550vh]">
+        <div 
+          className="works-sticky-track relative w-full"
+          style={{ height: `${projects.length * 130}vh` }}
+        >
           {/* CSS Pinned Sticky Cards Wrapper (pins right below the sticky header) */}
           <div className="sticky top-[180px] sm:top-[220px] w-full h-[calc(100vh-180px)] sm:h-[calc(100vh-220px)] overflow-hidden flex items-center justify-center">
             {/* Cards Center Stage */}
