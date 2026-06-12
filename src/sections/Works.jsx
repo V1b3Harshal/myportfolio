@@ -61,12 +61,6 @@ const Works = () => {
         end: "bottom bottom",
         // Use true instead of 1 so it perfectly syncs with the user's finger on mobile (Lenis handles the smoothing)
         scrub: true, 
-        snap: {
-          snapTo: 1 / (cards.length - 1), 
-          duration: 0.3, // Fast, crisp snap
-          delay: 0, // Zero delay so it doesn't stutter or pause before snapping
-          ease: "power2.out"
-        },
         invalidateOnRefresh: true,
       }
     });
