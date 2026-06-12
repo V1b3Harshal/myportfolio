@@ -115,8 +115,8 @@ const Hero = () => {
 
       {/* Top Left Quote */}
       <div ref={quoteRef} className="absolute top-24 left-6 md:top-32 md:left-12 z-20 max-w-[200px] md:max-w-[280px]">
-        <p className="font-sans-wide text-white/50 text-[9px] md:text-[11px] leading-relaxed italic border-l-[1.5px] border-gold/50 pl-3 md:pl-4">
-          "Building the future of the web isn't just my profession—it's my obsession. I engineer digital experiences that leave a legacy."
+        <p className="font-sans-wide text-white/60 text-[9px] md:text-[11px] leading-relaxed italic border-l-[1.5px] border-gold/50 pl-3 md:pl-4">
+          "Self-taught because the traditional path is too slow. Skipping the degree to build premium web experiences that actually hit different."
         </p>
       </div>
 
